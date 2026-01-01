@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <style>
+    body {
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: #ddd;
+      font-family: Arial, sans-serif;
+    }
+
+    .model {
+      width: 200px;
+      height: 200px;
+      background: gray;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="model" id="modelBox">3D MODEL</div>
+
+  <script>
+    window.addEventListener("message", (event) => {
+      if (event.data?.type === "CONFIG_UPDATE") {
+        const box = document.getElementById("modelBox");
+        box.style.background = event.data.color;
+
+        // send response back
+        event.source.postMessage(
+          {
+            status: "received",
+            appliedColor: event.data.color
+          },
+          event.origin
+        );
+      }
+    });
+  </script>
+
+</body>
+</html>
